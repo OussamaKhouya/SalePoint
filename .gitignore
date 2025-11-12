@@ -1,0 +1,22 @@
+﻿# Node/Electron
+node_modules/
+dist/
+out/
+*.log
+logs/
+# Desktop app data
+data/
+*.db
+# Java build
+target/
+# Env
+.env
+.env.*
+# IDE
+.idea/
+.vscode/
+# OS
+.DS_Store
+Thumbs.db
+# Git backups
+.git.backup-*/

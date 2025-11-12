@@ -1,0 +1,156 @@
+:root {
+  --sp-green-1: #d5edc6;
+  --sp-green-2: #a7d89d;
+  --sp-green-3: #7ecb8a;
+  --sp-green-4: #66bb6a;
+  --sp-green-5: #4caf50;
+  --sp-blue: #51c3e0;
+  --sp-orange: #f0ad4e;
+  --sp-red: #d9534f;
+}
+
+html, body, #root { height: 100%; }
+html, body { overflow: hidden; }
+
+.sp-app {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* prevent outer scrollbars */
+  background: linear-gradient(180deg, var(--sp-green-2), var(--sp-green-3));
+}
+
+.sp-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, var(--sp-green-2), var(--sp-green-3));
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.sp-tool-group { display: flex; gap: 10px; align-items: center; }
+.sp-tool-spacer { flex: 1; }
+
+.sp-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.sp-tool-btn.blue { background: var(--sp-blue); border-color: #3aaac7; }
+.sp-tool-btn.green { background: var(--sp-green-4); border-color: var(--sp-green-5); }
+.sp-tool-btn.orange { background: var(--sp-orange); border-color: #d9902c; }
+
+.sp-banner {
+  background: var(--sp-red);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-content {
+  flex: 1;
+  overflow: auto; /* inner scrolling area */
+  padding: 16px;
+}
+.sp-panel {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+/* Sell page layout helpers */
+.sp-sell-leftCard {
+  display: flex;
+  flex-direction: column;
+  /* Let the card grow naturally so buttons remain inside */
+  height: auto;
+  min-height: 420px;
+}
+
+.sp-sell-cartTable {
+  height: 45vh; /* fixed table viewport height */
+}
+
+.sp-sell-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Horizontal categories strip */
+.sp-categories-bar {
+  width: 100%;
+  min-width: 0; /* allow child overflow to enable horizontal scroll */
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch; /* smooth on trackpads */
+  padding: 6px 0 4px 0;
+}
+
+.sp-sell-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 12px;
+}
+
+.sp-sell-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Polished green scrollbars (works for any scrollable element with .sp-green-scroll) */
+.sp-green-scroll,
+.sp-green-scroll .ant-table-body {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--sp-green-4) #e6f4ea; /* Firefox */
+}
+.sp-green-scroll::-webkit-scrollbar,
+.sp-green-scroll .ant-table-body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.sp-green-scroll::-webkit-scrollbar-track,
+.sp-green-scroll .ant-table-body::-webkit-scrollbar-track {
+  background: #e6f4ea;
+  border-radius: 10px;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.06);
+}
+.sp-green-scroll::-webkit-scrollbar-thumb,
+.sp-green-scroll .ant-table-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--sp-green-4), var(--sp-green-5));
+  border-radius: 10px;
+  border: 2px solid #e6f4ea; /* creates padding around the thumb */
+}
+.sp-green-scroll::-webkit-scrollbar-thumb:hover,
+.sp-green-scroll .ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--sp-green-5), #3e9e46);
+}
+.sp-green-scroll::-webkit-scrollbar-corner,
+.sp-green-scroll .ant-table-body::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.sp-action-primary { background: var(--sp-green-4); border-color: var(--sp-green-5); }
+.sp-action-cancel { background: var(--sp-red); border-color: #b33b38; }
+.sp-action-hold { background: #8bc34a; border-color: #6aa832; }
+.sp-action-print { background: var(--sp-blue); border-color: #3aaac7; }
